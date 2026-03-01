@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrono & Minuteur Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="timer-section" class="main-card">
+        <div class="mode-header">Minuteur</div>
+        <div id="timer-display" class="display">00 : 05 : 00</div>
+        
+        <div class="stepper-container">
+            <div class="unit-col">
+                <button class="arrow" onclick="adjustTimer(3600)">▲</button>
+                <span class="unit-name">heures</span>
+                <button class="arrow" onclick="adjustTimer(-3600)">▼</button>
+            </div><br><br><br><br>
+            <div class="unit-col">
+                <button class="arrow" onclick="adjustTimer(60)">▲</button>
+                <span class="unit-name">minutes</span>
+                <button class="arrow" onclick="adjustTimer(-60)">▼</button>
+            </div><br><br><br><br>
+            <div class="unit-col">
+                <button class="arrow" onclick="adjustTimer(1)">▲</button>
+                <span class="unit-name">secondes</span>
+                <button class="arrow" onclick="adjustTimer(-1)">▼</button>
+            </div>
+        </div>
+
+        <div class="main-btns">
+            <button id="timer-start" class="btn-primary" onclick="toggleTimer()">Démarrer</button>
+            <button class="btn-secondary" onclick="resetTimer()">Réinitialiser</button>
+        </div>
+    </div>
+
+    <div id="chrono-section" class="main-card" style="display: none;">
+        <div class="mode-header">Chronomètre</div>
+        <div id="chrono-display" class="display">00 : 00 : 00</div>
+        
+        <div class="laps-area">
+            <ul id="laps-list"></ul>
+        </div>
+
+        <div class="main-btns">
+            <button id="chrono-start" class="btn-primary" onclick="toggleChrono()">Démarrer</button>
+            <button class="btn-secondary" onclick="recordLap()">Tour</button>
+            <button class="btn-secondary" onclick="resetChrono()">Réinitialiser</button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" id="nav-timer" onclick="switchMode('timer')">
+            <img src="https://img.icons8.com/ios-filled/50/00ff88/hourglass-sand-top.png" alt="Minuteur">
+        </button>
+        <button class="nav-item" id="nav-chrono" onclick="switchMode('chrono')">
+            <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="Chronomètre">
+        </button>
+    </nav>
+
+    <audio id="alarm-sound" src="https://assets.mixkit.co/active_storage/sfx/995/995-preview.mp3" loop></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
